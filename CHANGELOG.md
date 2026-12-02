@@ -1,3 +1,10 @@
+## [1.67.4](https://github.com/eclass/ui-kit/compare/v1.67.3...v1.67.4) (2026-12-02)
+
+
+### Bug Fixes
+
+* **PDYE-2356:** iconos slider en color celeste ([#816](https://github.com/eclass/ui-kit/issues/816)) ([1c786ad](https://github.com/eclass/ui-kit/commit/1c786adbbfec28b1cf473a44480eea1c8b55ef6d))
+
 ## [1.67.3](https://github.com/eclass/ui-kit/compare/v1.67.2...v1.67.3) (2026-11-25)
 
 
