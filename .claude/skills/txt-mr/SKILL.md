@@ -48,6 +48,10 @@ los pegue en GitHub.
 - [ ] Feature (cambio sin interrupciones que agrega funcionalidad)
 - [ ] Breaking change (corrección o característica que haría que la funcionalidad existente no funcionara como se esperaba)
 - [ ] Documentación (solo documentación, sin cambios en el código de la app)
+
+## Documentación
+
+- [ ] Ficha del módulo creada o actualizada en `docs/modules/` con la entrada del Historial (obligatoria en `feat/`, `fix/`, `feature/` y `bugfix/`)
 ```
 
 ## Contenido

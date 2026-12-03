@@ -64,7 +64,7 @@ export nombrado, archivos estáticos, sin `CHANGELOG.md` ni versión editados a 
 
 **D. Pruebas y documentación** (herramienta primero):
 - Corre solo los `.test.ts(x)` que están en el alcance o junto a los archivos tocados
-  (`X.tsx` → `X.test.tsx`): `npx jest <archivos .test>`. Si no hay ninguno, no corras pruebas.
+  (`X.tsx` → `X.test.tsx`): `npx vitest run <archivos .test>`. Si no hay ninguno, no corras pruebas.
   No uses `npm run test` ni `--findRelatedTests`: corren toda la suite y tardan demasiado.
 - Reporta las que fallan con su error.
 - Luego, según `.claude/rules/testing/testing.md`, señala código nuevo sin pruebas y casos
@@ -109,3 +109,18 @@ Riesgo: <bajo|medio|alto> — <motivo>
 - Omite las revisiones sin hallazgos y nómbralas en una línea al final ("Sin hallazgos: ...").
 - Si una herramienta no pudo correr (Node, dependencias), dilo y sigue con el resto.
 - Cierra preguntando qué hallazgos aplicar. Aplícalos de a uno, sin commitear.
+
+## 5. Documentar (cierre obligatorio)
+
+Después de aplicar los hallazgos elegidos (o si no hubo), documenta lo que quedó:
+
+- Ficha del módulo en `docs/modules/<componente>.md` (plantilla y **Historial** en
+  `docs/Guia_Desarrollo_ui-kit.md` §3.3). Si no existe, se crea; si existe, se actualizan las
+  secciones que cambiaron y se agrega arriba la entrada del Historial de este cambio.
+- La entrada dice qué cambió para el consumidor, por qué, las decisiones tomadas y lo que quedó
+  pendiente, con lo que realmente quedó en el código (no lo del plan si cambió).
+- Muestra el borrador y escríbelo solo cuando el usuario lo apruebe. Sin datos reales ni secretos.
+- Es requisito para pasar a `main`: el job `ficha-modulo` del CI falla en un PR `feat/`, `fix/`,
+  `feature/` o `bugfix/` que cambia `src/` sin tocar `docs/modules/`.
+- Si cambió la API o el uso del componente, confirma que la ficha de `ai/` y la página de
+  `src/documentation` también quedaron al día.
