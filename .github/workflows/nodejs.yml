@@ -44,6 +44,32 @@ jobs:
       - name: Testing Vitest
         run: npm run test
 
+  # FICHA DE MÓDULO
+  # Requisito para pasar a main (docs/Guia_Desarrollo_ui-kit.md §3.3): un PR feat/, fix/, feature/
+  # o bugfix/ que cambia src/ debe crear o actualizar su ficha en docs/modules/ (con el Historial).
+  ficha-modulo:
+    if: >-
+      github.event_name == 'pull_request' && github.base_ref == 'main' &&
+      (startsWith(github.head_ref, 'feat/') || startsWith(github.head_ref, 'fix/') ||
+      startsWith(github.head_ref, 'feature/') || startsWith(github.head_ref, 'bugfix/'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Exigir ficha de módulo
+        run: |
+          base="origin/main"
+          if ! git diff --name-only "$base"...HEAD -- 'src/' | grep -q .; then
+            echo 'El PR no cambia src/: no se exige ficha.'
+          elif git diff --name-only "$base"...HEAD -- 'docs/modules/*.md' | grep -q .; then
+            echo 'Ficha de módulo actualizada.'
+          else
+            echo 'Falta la ficha del módulo: crea o actualiza docs/modules/<componente>.md con la entrada del Historial (docs/Guia_Desarrollo_ui-kit.md §3.3).'
+            exit 1
+          fi
+
   release:
     if: github.ref == 'refs/heads/main'
     needs: test
