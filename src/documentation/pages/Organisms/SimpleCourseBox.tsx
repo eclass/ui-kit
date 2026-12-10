@@ -1,4 +1,4 @@
-import { MyHeading, MyText, Code } from '@/documentation/components'
+import { MyHeading, MyText, MyTitle, Code } from '@/documentation/components'
 import { SimpleCourseBox } from '@/index'
 
 export const ViewSimpleCourseBox = (): JSX.Element => {
@@ -7,25 +7,78 @@ export const ViewSimpleCourseBox = (): JSX.Element => {
       <MyHeading>SimpleCourseBox</MyHeading>
       <MyText>
         Componente que muestra información básica de curso en formato horizontal. Creada para listar
-        prerrequisitos de cursos dentro de modal en CV.
+        prerrequisitos de cursos dentro de modal en CV. Dependiendo de la data que reciba, puede
+        mostrar distinta información, y el comportamiento de link puede estar habilitado o
+        deshabilitado.
       </MyText>
+      <Code text={`import { SimpleCourseBox } from '@eclass/ui-kit'`} />
+
+      <MyTitle>Props</MyTitle>
       <Code
-        text={`import { SimpleCourseBox } from '@eclass/ui-kit'
-      
-                            <SimpleCourseBox
-                                key={prerequisite.id}
-                                courseName={prerequisite.name}
-                                img={prerequisite.background}
-                                icon={prerequisite.progress.icon}
-                                label={prerequisite.progress.label}
-                                href={prerequisite.action.href}
-                                grade={prerequisite.progress?.finalGrade}
-                                isApproved={prerequisite.isApproved}
-                                isEnabled={prerequisite.action.enabled}
-                            />`}
+        text={`
+  alert?: // Indica texto y tipo de alerta
+  {
+  status: 'success' | 'error' | 'info' | 'warning' | 'answered' | 'pending' | 'omitted' | 'new'
+  text: string
+  }
+  courseName: string // Nombre del curso
+  finishDate?: string // Fecha de finalización del curso
+  grade?: string // Nota final del curso
+  href?: string // Link del curso 
+  img: string // Imagen del curso
+  icon?: string // Icono que indica el estado del curso
+  isApproved?: boolean // Indica si el curso está aprobado
+  isEnabled?: boolean // Indica si el curso está habilitado
+  label?: string // Etiqueta del curso
+  noBorder?: boolean // Indica si el curso tiene borde inferior
+  p?: string // Padding que sobreescribe el padding por defecto del componente
+  `}
       />
+
+      <MyTitle>Caja básica</MyTitle>
+      <MyText>Muestra solo imagen y nombre del curso. Al no recibir link, no es clickeable.</MyText>
+
+      <SimpleCourseBox courseName={demoData.name} img={demoData.background} />
+
+      <Code
+        text={`<SimpleCourseBox
+            courseName={data.name}
+            img={data.background}
+          />`}
+      />
+
+      <MyTitle>Caja con link</MyTitle>
+      <MyText>
+        Para que el click esté habilitado, debe recibir un href válido e isEnabled debe ser true.
+      </MyText>
+
       <SimpleCourseBox
-        key={demoData.id}
+        courseName={demoData.name}
+        img={demoData.background}
+        href={demoData.action.href}
+        isEnabled={demoData.action.enabled}
+      />
+
+      <Code
+        text={`<SimpleCourseBox
+  courseName={data.name}
+  img={data.background}
+  href={data.action.href}
+  isEnabled={data.action.enabled} // Este prop es opcional, por defecto es verdadero.
+/>`}
+      />
+
+      <MyTitle>Caja con información adicional</MyTitle>
+      <MyText>
+        Ejemplo de todos los datos que puede llegar a contener, incluyendo padding modificado.
+      </MyText>
+
+      <SimpleCourseBox
+        alert={{
+          status: 'error',
+          text: 'Curso reprobado con nota 10.0',
+        }}
+        finishDate={demoData.dateStatus.end}
         courseName={demoData.name}
         img={demoData.background}
         icon={demoData.progress.icon}
@@ -34,6 +87,26 @@ export const ViewSimpleCourseBox = (): JSX.Element => {
         grade={demoData.progress?.finalGrade}
         isApproved={demoData.isApproved}
         isEnabled={demoData.action.enabled}
+        p="16px 24px 16px 0"
+      />
+
+      <Code
+        text={`<SimpleCourseBox
+  alert={{
+    status: 'error',
+    text: 'Curso reprobado con nota 10.0',
+  }}
+  finishDate={data.dateStatus.end}
+  courseName={data.name}
+  img={data.background}
+  icon={data.progress.icon}
+  label={data.progress.label}
+  href={data.action.href}
+  grade={data.progress?.finalGrade}
+  isApproved={data.isApproved}
+  isEnabled={data.action.enabled}
+  p="16px 24px 16px 0"
+/>`}
       />
     </>
   )
