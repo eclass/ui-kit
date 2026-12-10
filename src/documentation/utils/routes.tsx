@@ -30,6 +30,7 @@ const FlashNotification = React.lazy(
 )
 const CalendarDropdown = React.lazy(async () => await import('../pages/Organisms/CalendarDropdown'))
 const CourseList = React.lazy(async () => await import('../pages/Organisms/CourseList'))
+const BoxLearningPath = React.lazy(async () => await import('../pages/Organisms/BoxLearningPath'))
 const ModalAlert = React.lazy(async () => await import('../pages/Organisms/ModalAlert'))
 const Modals = React.lazy(async () => await import('../pages/Organisms/Modals'))
 const Events = React.lazy(async () => await import('../pages/Organisms/Events'))
@@ -202,6 +203,11 @@ export const routes: IRoute[] = [
     path: '/organisms/modalalert',
     label: 'Modal Alert',
     component: <ModalAlert />,
+  },
+  {
+    path: '/organisms/learning-path-box',
+    label: 'Learning Path Box',
+    component: <BoxLearningPath />,
   },
   {
     path: '/organisms/resource',
